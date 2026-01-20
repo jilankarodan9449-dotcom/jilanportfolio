@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jilan Abraham | Cinematographer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+:root {
+  --bg-dark: #0f1113;
+  --bg-card: #1a1d21;
+  --accent-cyan: #00d2ff;
+  --accent-gradient: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+  --text-bright: #ffffff;
+  --text-normal: #e0e0e0;
+  --text-muted: #b0b0b0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-normal);
+  overflow-x: hidden;
+}
+
+/* NAVBAR */
+.navbar {
+  background: rgba(15, 17, 19, 0.95);
+  backdrop-filter: blur(15px);
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-link {
+  color: var(--text-normal) !important;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-link:hover { color: var(--accent-cyan) !important; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: radial-gradient(circle at 80% 20%, rgba(0, 210, 255, 0.08), transparent 40%);
+}
+
+.hero-subtitle {
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: var(--accent-cyan);
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.hero-title {
+  font-size: clamp(40px, 8vw, 72px);
+  font-weight: 800;
+  color: var(--text-bright);
+  line-height: 1.1;
+  margin-bottom: 25px;
+}
+
+.hero-description {
+  font-size: 19px;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin-bottom: 40px;
+}
+
+/* SECTIONING */
+.section { padding: 100px 0; }
+.section-title { color: var(--accent-cyan); letter-spacing: 3px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+.section-heading { font-size: 42px; font-weight: 700; color: var(--text-bright); margin-bottom: 50px; }
+
+/* ABOUT */
+.about-image-wrapper img {
+  width: 250px;
+  height: 250px;
+  border-radius: 24px;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,0.1);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.about-text { color: var(--text-normal); font-size: 18px; line-height: 1.7; }
+
+/* GENERIC GLASS CARD (Used for Skills & Work) */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 15px;
+  height: 100%;
+  transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glass-card:hover {
+  transform: translateY(-10px);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 15px 30px rgba(0, 210, 255, 0.15);
+}
+
+.skill-icon {
+  font-size: 32px;
+  margin: 20px 25px;
+  color: var(--accent-cyan);
+  display: block;
+}
+
+.skill-card-body { padding: 0 25px 25px 25px; }
+.skill-card-body h5 { color: var(--text-bright); font-weight: 600; }
+.skill-card-body p { color: var(--text-muted); font-size: 15px; }
+
+/* WORK CARD SPECIFIC */
+.work-card-img {
+  width: 100%;
+  height: 400px; /* Exact size */
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.work-carousel-wrapper {
+  padding: 0 60px;
+  position: relative;
+}
+
+.carousel-control-prev, .carousel-control-next {
+  width: 50px;
+  height: 50px;
+  background: var(--accent-gradient);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 1 !important;
+  border: none;
+}
+
+.carousel-control-prev { left: 0; }
+.carousel-control-next { right: 0; }
+
+/* CONTACT */
+.contact-item { font-size: 20px; color: var(--text-bright); margin-bottom: 15px; text-decoration: none; display: block; }
+.contact-item i { color: var(--accent-cyan); margin-right: 12px; }
+.social-link { color: var(--text-normal); font-size: 28px; margin: 0 15px; transition: 0.3s; }
+.social-link:hover { color: var(--accent-cyan); }
+
+/* FOOTER */
+footer {
+  background: #000000;
+  padding: 50px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  text-align: center;
+}
+footer span { color: var(--text-bright); font-weight: 600; }
+
+@media (max-width: 768px) {
+  .hero-title { font-size: 44px; }
+  .section-heading { font-size: 32px; }
+  .work-carousel-wrapper { padding: 0 10px; }
+  .work-card-img { height: 350px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">JILAN ABRAHAM</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link" href="#work">Work</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section id="home" class="hero">
+  <div class="container">
+    <div data-aos="fade-up">
+      <div class="hero-subtitle">DIRECTOR OF POST-PRODUCTION</div>
+      <h1 class="hero-title">Visual Storytelling <br> Redefined.</h1>
+      <p class="hero-description">Professional videographer and editor for creators who demand high-retention content and cinematic aesthetics.</p>
+      <div class="d-flex gap-3 flex-wrap">
+        <a href="#work" class="btn btn-info py-3 px-4 fw-bold">View Portfolio</a>
+        <a href="#contact" class="btn btn-outline-light py-3 px-4">Get In Touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-5 text-center mb-5 mb-lg-0" data-aos="fade-right">
+        <div class="about-image-wrapper">
+          <img src="images/jill.jpg" alt="Jilan Abraham">
+        </div>
+      </div>
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="section-title">THE CINEMATOGRAPHER</div>
+        <h2 class="section-heading">Jilan Abraham</h2>
+        <p class="about-text mb-4">I specialize in turning raw concepts into high-impact visual narratives. Whether it's a 15-second Reel or a long-form documentary, I focus on the rhythm and emotion of every cut.</p>
+        <p class="about-text" style="color: var(--text-muted);">Currently based in Kuwait, working with global clients to scale their digital presence through premium video assets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section" style="background: #0c0e10;">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up">
+      <div class="section-title">EXPERTISE</div>
+      <h2 class="section-heading">The Toolkit</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3" data-aos="fade-up">
+        <div class="glass-card">
+          <i class="bi bi-layers skill-icon"></i>
+          <div class="skill-card-body">
+            <h5>Post-Production</h5>
+            <p>Advanced timeline management, multi-cam editing, and pacing optimization.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+        <div class="glass-card">
+          <i class="bi bi-palette skill-icon"></i>
+          <div class="skill-card-body">
+            <h5>Color Science</h5>
+            <p>Professional color correction and cinematic grading to set the mood.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+        <div class="glass-card">
+          <i class="bi bi-waveform skill-icon"></i>
+          <div class="skill-card-body">
+            <h5>Sound Design</h5>
+            <p>Immersive sound effects, foley, and audio balancing for maximum impact.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+        <div class="glass-card">
+          <i class="bi bi-lightning skill-icon"></i>
+          <div class="skill-card-body">
+            <h5>VFX & Motion</h5>
+            <p>Dynamic titles, motion graphics, and seamless visual transitions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="section">
+  <div class="container">
+    <div class="text-center" data-aos="fade-up">
+      <div class="section-title">PORTFOLIO</div>
+      <h2 class="section-heading">Featured Edits</h2>
+    </div>
+    
+    <div class="work-carousel-wrapper" data-aos="zoom-in">
+      <div id="cardCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          
+          <div class="carousel-item active">
+            <div class="row g-4">
+              <div class="col-md-4 col-12">
+                <div class="glass-card">
+                  <img src="images/work1.jpg" class="work-card-img" alt="Project 1">
+                </div>
+              </div>
+              <div class="col-md-4 d-none d-md-block">
+                <div class="glass-card">
+                  <img src="images/work3.jpg" class="work-card-img" alt="Project 2">
+                </div>
+              </div>
+              <div class="col-md-4 d-none d-md-block">
+                <div class="glass-card">
+                  <img src="images/work4.jpeg" class="work-card-img" alt="Project 3">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="row g-4">
+              <div class="col-md-4 col-12">
+                <div class="glass-card">
+                  <img src="images/work5.jpeg" class="work-card-img" alt="Project 4">
+                </div>
+              </div>
+              <div class="col-md-4 d-none d-md-block">
+                <div class="glass-card">
+                  <img src="images/work2.jpeg" class="work-card-img" alt="Project 5">
+                </div>
+              </div>
+              <div class="col-md-4 d-none d-md-block">
+                <div class="glass-card">
+                  <img src="images/work1.jpg" class="work-card-img" alt="Project 6">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="row g-4">
+              <div class="col-md-4 col-12">
+                <div class="glass-card">
+                  <img src="images/work6.jpg" class="work-card-img" alt="Project 4">
+                </div>
+              </div>
+              <div class="col-md-4 d-none d-md-block">
+                <div class="glass-card">
+                  <img src="images/work7.jpg" class="work-card-img" alt="Project 5">
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#cardCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#cardCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section" style="background: #0c0e10;">
+  <div class="container text-center">
+    <div data-aos="fade-up">
+      <div class="section-title">CONTACT</div>
+      <h2 class="section-heading">Let's Create Together</h2>
+      <div class="mb-5">
+        <a href="mailto:jilankarodan9449@gmail.com" class="contact-item"><i class="bi bi-envelope"></i> jilankarodan9449@gmail.com</a>
+        <a href="tel:+96599832965" class="contact-item"><i class="bi bi-telephone"></i> +965 99832965</a>
+      </div>
+      <div class="d-flex justify-content-center">
+        <a href="https://www.instagram.com/cam_saga" class="social-link" target="_blank"><i class="bi bi-instagram"></i></a>
+        <a href="https://youtube.com/@cam_saga" class="social-link" target="_blank"><i class="bi bi-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p class="mb-0">© 2026 <span>Jilan Abraham</span>. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+</script>
+
+</body>
+</html>
